@@ -1,0 +1,19 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+
+# macOS files
+.DS_Store
+
+# Logs
+*.log
+
+# Testing
+.pytest_cache/
