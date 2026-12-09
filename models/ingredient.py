@@ -4,8 +4,6 @@ class Ingredient:
         self.quantity = quantity
         self.unit = unit
 
-chicken = Ingredient('chicken', 250, 'g')
+# chicken = Ingredient('chicken', 250, 'g')
 
-print(chicken.name)
-print(chicken.quantity)
-print(chicken.unit)
+

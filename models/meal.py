@@ -5,3 +5,4 @@ class Meal:
         self.ingredients = ingredients
         self.instructions = instructions
         self.servings = servings
+    
