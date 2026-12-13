@@ -5,7 +5,9 @@ chicken = Ingredient('Chicken', 250, 'g')
 rice = Ingredient('Rice', 200, 'g')
 olive_oil = Ingredient('Olive oil', 15, 'ml')
 
-ingredients = [chicken, rice, olive_oil]
+
+ingredients = [chicken, rice]
+
 
 meal = Meal(
     1,
@@ -15,8 +17,11 @@ meal = Meal(
     2
 )
 
+meal.add_ingredient(olive_oil)
+
 print(meal.name)
 print(meal.servings)
+
 
 
 

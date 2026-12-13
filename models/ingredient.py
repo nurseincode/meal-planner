@@ -4,6 +4,6 @@ class Ingredient:
         self.quantity = quantity
         self.unit = unit
 
-# chicken = Ingredient('chicken', 250, 'g')
+
 
 
