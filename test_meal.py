@@ -17,13 +17,42 @@ meal = Meal(
     2
 )
 
+
+
 meal.add_ingredient(olive_oil)
 
-print(meal.name)
-print(meal.servings)
+print("\nAfter adding olive_oil")
+
+for ingredient in meal.ingredients:
+    print(ingredient.name)
 
 
+meal.remove_ingredient(olive_oil)
+
+print("\nAfter removing olive_oil")
 
 
 for ingredient in meal.ingredients:
-    print(ingredient.name, ingredient.quantity, ingredient.unit)
+    print(ingredient.name)
+
+
+print("\nOriginal meal name:", meal.name)
+
+meal.update_name("Garlic Chicken and Rice")
+
+print("Updated meal name:", meal.name)
+
+print("\nOriginal instructions:", meal.instructions)
+
+meal.update_instructions(
+    "Season the chicken, fry until golden,"
+    "cook the rice separately and serve together"
+)
+
+print("Updated instructions:", meal.instructions)
+
+print("Original servings:", meal.servings)
+meal.update_servings(1)
+print("Updated servings:", meal.servings)
+
+
