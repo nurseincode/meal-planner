@@ -8,6 +8,13 @@ class Meal:
 
         if not isinstance(servings, int) or isinstance(servings, bool) or servings <= 0:
             raise ValueError("Servings must be greater than zero.")
+
+        if not isinstance(ingredients, list) or not ingredients:
+            raise ValueError("Ingredients must be a non-empty list.")
+
+        if not isinstance(instructions, str) or not instructions.strip():
+            raise ValueError("Instructions must be a non-empty string.")
+    
       
 
        
