@@ -13,9 +13,8 @@ class Meal:
             raise ValueError("Ingredients must be a non-empty list.")
 
         for ingredient in ingredients:
-             if not isinstance(ingredient, Ingredient):
+            if not isinstance(ingredient, Ingredient):
                 raise ValueError("All items must be Ingredient objects.")
-        
 
         if not isinstance(instructions, str) or not instructions.strip():
             raise ValueError("Instructions must be a non-empty string.")
@@ -32,19 +31,45 @@ class Meal:
         self.servings = servings
 
     def add_ingredient(self, ingredient):
+        if not isinstance(ingredient, Ingredient):
+            raise ValueError('Must be an ingredient object.')
+
+    
         self.ingredients.append(ingredient)
 
+
     def remove_ingredient(self, ingredient):
+        if not isinstance(ingredient, Ingredient):
+            raise ValueError("Must be an Ingredient object.")
+
+        if ingredient not in self.ingredients:
+            raise ValueError("Ingredient not found in meal.")
+
         self.ingredients.remove(ingredient)
 
+
     def update_name(self, new_name):
-        self.name = new_name
+        if not isinstance(new_name, str) or not new_name.strip():
+            raise ValueError("Name must be a non-empty string.")
+
+        self.name = new_name.strip()
+
 
     def update_instructions(self, new_instructions):
-            self.instructions = new_instructions
+        if not isinstance(new_instructions, str) or not new_instructions.strip():
+            raise ValueError("Instructions must be a non-empty string.")
+
+        self.instructions = new_instructions.strip()
+
 
     def update_servings(self, new_servings):
-            self.servings = new_servings
+        if not isinstance(new_servings, int) or isinstance(new_servings, bool):
+            raise ValueError("Servings must be an integer.")
+
+        if new_servings <= 0:
+            raise ValueError("Servings must be greater than zero.")
+
+        self.servings = new_servings
 
    
 

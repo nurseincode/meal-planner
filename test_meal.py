@@ -48,4 +48,19 @@ print('\nOriginal servings:', meal.servings)
 meal.update_servings(1)
 print('Updated servings:', meal.servings)
 
+# Test ingredient validation
+try:
+    invalid_ingredient = [chicken, rice, 'checks']
+
+    Meal(
+        2,
+        'Invalid meal',
+        invalid_ingredient,
+        'Test instructions.',
+        2
+    )
+
+except ValueError as error:
+    print('\nValidation caught the error:', error)
+
 
