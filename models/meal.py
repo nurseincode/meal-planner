@@ -45,6 +45,9 @@ class Meal:
         if ingredient not in self.ingredients:
             raise ValueError("Ingredient not found in meal.")
 
+        if len(self.ingredients) == 1:
+            raise ValueError("A meal must contain at least one ingredient.")
+
         self.ingredients.remove(ingredient)
 
 

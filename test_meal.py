@@ -19,6 +19,8 @@ meal = Meal(
     2
 )
 
+# Successful behaviour tests
+
 # 4. Test adding an ingredient
 meal.add_ingredient(olive_oil)
 
@@ -48,19 +50,72 @@ print('\nOriginal servings:', meal.servings)
 meal.update_servings(1)
 print('Updated servings:', meal.servings)
 
-# Test ingredient validation
+# Validation tests
+
+# 9. Test meal constructor validation
 try:
-    invalid_ingredient = [chicken, rice, 'checks']
+    invalid_ingredients = [chicken, rice, 'checks']
 
     Meal(
         2,
         'Invalid meal',
-        invalid_ingredient,
+        invalid_ingredients,
         'Test instructions.',
         2
     )
 
 except ValueError as error:
-    print('\nValidation caught the error:', error)
+    print('\nMeal ingredient validation:', error)
 
+
+#10. Test add_ingredient validation
+try:
+    meal.add_ingredient('checks')
+except ValueError as error:
+    print('\nAdd ingredient validation:', error)
+
+
+#11. Test remove_ingredient - wrong data type
+try:
+    meal.remove_ingredient('checks')
+except ValueError as error:
+    print('\nRemove ingredient type validation:', error)
+
+#12. Test remove_ingredient - ingredient not found
+try:
+    beef = Ingredient('Beef', 200, 'g')
+    meal.remove_ingredient(beef)
+except ValueError as error:
+    print('\nRemove ingredient membership validation:', error)
+
+#13. Test preventing removal of the final ingredient
+try:
+    meal.remove_ingredient(chicken)
+    meal.remove_ingredient(rice)
+except ValueError as error:
+    print('\nFinal ingredient validation:', error)
+
+#14. Test update_name validation
+try:
+    meal.update_name(' ')
+except ValueError as error:
+    print('\nName validation:', error)
+
+#15. Test update_instructions validation
+try:
+    meal.update_instructions(' ')
+except ValueError as error:
+    print('\nInstructions validation:', error)
+
+#16. Test update_servings validation - zero 
+try:
+    meal.update_servings(0)
+except ValueError as error:
+    print('\nServings validation:', error)
+
+#17. Test update_servings validation - wrong data type
+try:
+    meal.update_servings(2.5)
+except ValueError as error:
+    print('\nServings type validation:', error)
 
