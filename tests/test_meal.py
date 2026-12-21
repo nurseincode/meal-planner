@@ -113,7 +113,7 @@ try:
 except ValueError as error:
     print('\nServings validation:', error)
 
-#17. Test update_servings validation - wrong data type
+#17. Test update_unit validation - wrong data type
 try:
     meal.update_servings(2.5)
 except ValueError as error:

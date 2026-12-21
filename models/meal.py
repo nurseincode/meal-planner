@@ -25,9 +25,9 @@ class Meal:
        
        
         self.id = meal_id
-        self.name = name
+        self.name = name.strip()
         self.ingredients = ingredients
-        self.instructions = instructions
+        self.instructions = instructions.strip()
         self.servings = servings
 
     def add_ingredient(self, ingredient):

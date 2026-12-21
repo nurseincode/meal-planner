@@ -16,9 +16,23 @@ class Ingredient:
         self.unit = unit.strip()
 
 
-def update_name(self, new_name):
+    def update_name(self, new_name):
         if not isinstance(new_name, str) or not new_name.strip():
-            raise ValueError("Ingredient must be a non-empty string.")
+            raise ValueError("Ingredient name must be a non-empty string.")
 
         self.name = new_name.strip()
 
+    def update_quantity(self, new_quantity):
+        if not isinstance(new_quantity, (int, float)) or isinstance(new_quantity, bool):
+            raise ValueError("Quantity must be a number.")
+
+        if new_quantity <= 0:
+            raise ValueError("Quantity must be greater than zero.")
+
+        self.quantity = new_quantity
+
+    def update_unit(self, new_unit):
+        if not isinstance(new_unit, str) or not new_unit.strip():
+            raise ValueError("Unit must be a non-empty string.")
+
+        self.unit = new_unit.strip()
