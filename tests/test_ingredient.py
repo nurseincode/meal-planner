@@ -116,3 +116,39 @@ try:
     chicken.update_name(' ')
 except ValueError as error:
     print('\nUpdate name validation:', error)
+#Verify original name remains unchanges after invalid update
+    print('\nName after invalid update:', chicken.name)
+
+#2. Test invalid quantity update
+try:
+    chicken.update_quantity('123')
+except ValueError as error:
+    print('\nUpdate quantity validation:', error)
+
+#3. Test Boolean quantity validation
+try:
+    chicken.update_quantity(True)
+except ValueError as error:
+    print('\nUpdate Boolean quantity validation:', error)
+
+#4. Test zero quantity
+try:
+    chicken.update_quantity(0)
+except ValueError as error:
+    print('\nUpdate zero quantity validation:', error)
+
+#5. Test negative quantity
+try:
+    chicken.update_quantity(-1)
+except ValueError as error:
+    print('\nUpdate negative quantity validation:', error)
+#Verify original quantity remains unchanges after invalid update
+    print('\nQuantity after invalid quantity update:', chicken.quantity)
+
+#6. Test update_unit()
+try:
+    chicken.update_unit(' ')
+except ValueError as error:
+    print('\nUpdate unit validation:', error)
+#Verify original unit remains unchanges after invalid update
+    print('\nUnit after invalid unit update:', chicken.unit)
