@@ -1,4 +1,12 @@
 class Ingredient:
+       """
+    Represent an ingredient used in a meal.
+
+    Each ingredient has a name, quantity and measurement unit.
+    The class validates ingredient information and provides
+    methods for updating its attributes.
+    """
+    
     def __init__(self, name, quantity, unit):
 
         if not isinstance(name, str) or not name.strip():
