@@ -1,3 +1,9 @@
+"""
+Test the Meal model.
+
+Verify meal creation, ingredient management,
+attribute updates and input validation.
+"""
 
 from models.ingredient import Ingredient
 from models.meal import Meal

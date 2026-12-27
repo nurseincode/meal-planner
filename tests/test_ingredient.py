@@ -1,3 +1,9 @@
+"""
+Test the Ingredient model.
+
+Verify ingredient creation, attribute validation,
+and successful and unsuccessful attribute updates.
+"""
 from models.ingredient import Ingredient
 
 
