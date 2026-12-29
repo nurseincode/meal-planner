@@ -25,23 +25,78 @@ class WeeklyMealPlan:
                 does not fall on a Monday.
         """
 
-        # PLAN ID VALIDATION
+    def assign_meal(self, day, occasion, meal_id):
+        """
+        Assign a meal to a specific day and occasion.
 
-        if not isinstance(plan_id, int) or isinstance(plan_id, bool) or plan_id <= 0:
-            raise ValueError("Plan ID must be a positive integer.")
+        Args:
+            day (str): The day of the week.
+            occasion (str): The meal occasion.
+            meal_id (int): The ID of the meal to assign.
 
-        # START DATE VALIDATION
+        Raises:
+            ValueError: If the day, occasion or meal ID is invalid.
+        """
 
-        if not isinstance(start_date, date):
-            raise ValueError("Start date must be a valid date.")
+    # DAY VALIDATION
+        if day not in self.entries:
+            raise ValueError("Invalid day of the week.")
 
-        # MONDAY VALIDATION
+        # OCCASION VALIDATION
+        if occasion not in self.entries[day]:
+            raise ValueError("Invalid meal occasion.")
 
-        if start_date.weekday() != 0:
-            raise ValueError("Weekly meal plans must start on a Monday.")
+        # MEAL ID VALIDATION
+        if not isinstance(meal_id, int) or isinstance(meal_id, bool) or meal_id <= 0:
+            raise ValueError("Meal ID must be a positive integer.")
 
-        # ASSIGN ATTRIBUTES
+        # ASSIGN MEAL
+        self.entries[day][occasion] = meal_id
+       
+
+       
+     # ASSIGN ATTRIBUTES
 
         self.plan_id = plan_id
         self.start_date = start_date
         self.end_date = start_date + timedelta(days=6)
+
+        self.entries = {
+            "Monday": {
+                "Breakfast": None,
+                "Lunch": None,
+                "Dinner": None
+            },
+            "Tuesday": {
+                "Breakfast": None,
+                "Lunch": None,
+                "Dinner": None
+            },
+            "Wednesday": {
+                "Breakfast": None,
+                "Lunch": None,
+                "Dinner": None
+            },
+            "Thursday": {
+                "Breakfast": None,
+                "Lunch": None,
+                "Dinner": None
+            },
+            "Friday": {
+                "Breakfast": None,
+                "Lunch": None,
+                "Dinner": None
+            },
+            "Saturday": {
+                "Breakfast": None,
+                "Lunch": None,
+                "Dinner": None
+            },
+            "Sunday": {
+                "Breakfast": None,
+                "Lunch": None,
+                "Dinner": None
+            }
+        }
+
+    

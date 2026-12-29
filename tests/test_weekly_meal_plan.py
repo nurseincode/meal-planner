@@ -72,3 +72,14 @@ try:
     WeeklyMealPlan(1, date(2026, 12, 29))
 except ValueError as error:
     print('\nMonday validation:', error)
+
+# Test initial weekly meal entries
+
+print('\nWeekly meal entries:')
+
+for day, occasions in plan.entries.items():
+    print(f'\n{day}:')
+
+    for occasion, meal_id in occasions.items():
+        print(f'{occasion}: {meal_id}')
+
