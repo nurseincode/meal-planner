@@ -108,3 +108,28 @@ class WeeklyMealPlan:
 
         # ASSIGN MEAL
         self.entries[day][occasion] = meal_id
+
+
+    def remove_meal(self, day, occasion):
+        """
+        Remove an assigned meal from a specific day and occasion.
+
+        Args:
+            day (str): The day of the week.
+            occasion (str): The meal occasion.
+
+        Raises:
+            ValueError: If the day or occasion is invalid.
+        """
+
+        # DAY VALIDATION
+        if day not in self.entries:
+            raise ValueError("Invalid day of the week.")
+
+        # OCCASION VALIDATION
+        if occasion not in self.entries[day]:
+            raise ValueError("Invalid meal occasion.")
+
+        # REMOVE MEAL
+        self.entries[day][occasion] = None
+
